@@ -1,0 +1,301 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+
+
+
+/* =========================================
+   SKILLPILOT UI ANIMATIONS & TRANSITIONS
+   ========================================= */
+
+
+/* Reusable card interaction */
+
+.card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Card hover effect */
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08) !important;
+}
+
+
+.navbar {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+/* Buttons */
+
+.btn {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+
+/* Button hover */
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Button click */
+
+.btn:active {
+  transform: translateY(0);
+}
+
+
+/* Navigation links */
+
+.nav-link {
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.nav-link:hover {
+  transform: translateY(-1px);
+}
+
+
+/* Accessibility: keyboard focus */
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.navbar-brand:focus-visible {
+  outline: 3px solid rgba(13, 110, 253, 0.35);
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   SKILLPILOT THEME
+   ========================================= */
+
+.skillpilot-app {
+  min-height: 100vh;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
+.roadmap-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.roadmap-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--bs-primary);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+
+.roadmap-card:hover::before {
+  transform: scaleY(1);
+}
+
+
+/* =========================
+   SkillPilot Hero
+========================= */
+
+.welcome-section {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  animation: heroContentEnter 0.7s ease-out;
+}
+
+.hero-image-wrapper {
+  animation: heroImageEnter 0.9s ease-out;
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 1.5rem;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.hero-image:hover {
+  transform: translateY(-6px);
+}
+
+.hero-button {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hero-button:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes heroContentEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroImageEnter {
+  from {
+    opacity: 0;
+    transform: translateX(25px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+
+
+
+.ai-insights-image-wrapper {
+  animation: heroImageEnter 0.8s ease-out;
+}
+
+.ai-insights-image {
+  width: 100%;
+  border-radius: 1.5rem;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ai-insights-image:hover {
+  transform: translateY(-5px);
+}
+
+.ai-insight-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ai-insight-card:hover {
+  transform: translateY(-5px);
+}
+
+.insight-summary-item {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.25s ease;
+}
+
+.insight-summary-item:hover {
+  background-color: rgba(13, 110, 253, 0.06);
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(13, 110, 253, 0.1);
+  font-size: 2.2rem;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05);
+}
+
+
+/* Respect users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .card,
+  .btn,
+  .nav-link {
+    transition: none;
+  }
+
+  .card:hover,
+  .btn:hover,
+  .nav-link:hover {
+    transform: none;
+  }
+}
+
+
+@media (max-width: 767.98px) {
+
+  .welcome-section {
+    min-height: auto;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-image-wrapper {
+    margin-top: 1rem;
+  }
+
+  .hero-image {
+    border-radius: 1rem;
+  }
+
+}
